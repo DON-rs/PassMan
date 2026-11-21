@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>PassMan / Main Editor / placeholder</string>
+  </property>
+  <property name="windowIcon">
+   <iconset>
+    <normaloff>../../GUI_SVGS/lock_titlebar_icon.svg</normaloff>../../GUI_SVGS/lock_titlebar_icon.svg</iconset>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background-color: #f0f0f0;</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_2">
+    <item>
+     <spacer name="top_spacer">
+      <property name="orientation">
+       <enum>Qt::Orientation::Vertical</enum>
+      </property>
+      <property name="sizeType">
+       <enum>QSizePolicy::Policy::Fixed</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>15</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+    <item>
+     <layout class="QVBoxLayout" name="editor_vbox_group">
+      <item>
+       <widget class="QTabWidget" name="tab_group">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: black;</string>
+        </property>
+        <property name="currentIndex">
+         <number>0</number>
+        </property>
+        <widget class="QWidget" name="tab_database_view">
+         <attribute name="title">
+          <string>Database View</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="verticalLayout_5">
+          <item>
+           <layout class="QVBoxLayout" name="dbview_vbox"/>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="tab_pw_gen">
+         <attribute name="title">
+          <string>Password Generator</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="verticalLayout_3">
+          <item>
+           <layout class="QVBoxLayout" name="pwgen_vbox"/>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="tab_pp_gen">
+         <attribute name="title">
+          <string>Passphrase Generator</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="verticalLayout_4">
+          <item>
+           <layout class="QVBoxLayout" name="ppgen_vbox"/>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>800</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: #dfdfdf;
+color: black;
+selection-background-color: #87888d;
+selection-color: white
+</string>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>File</string>
+    </property>
+    <addaction name="actionNew_Database"/>
+    <addaction name="actionOpen_Database"/>
+    <addaction name="actionSave"/>
+   </widget>
+   <widget class="QMenu" name="menuEdit">
+    <property name="title">
+     <string>Edit</string>
+    </property>
+    <addaction name="actionAdd_Entry"/>
+    <addaction name="actionEdit_Entry"/>
+    <addaction name="actionDelete_Entry"/>
+   </widget>
+   <widget class="QMenu" name="menuView">
+    <property name="title">
+     <string>View</string>
+    </property>
+    <widget class="QMenu" name="menuSort_By">
+     <property name="title">
+      <string>Sort By...</string>
+     </property>
+     <widget class="QMenu" name="menuAscending">
+      <property name="title">
+       <string>Ascending...</string>
+      </property>
+      <addaction name="title_asc"/>
+      <addaction name="usr_asc"/>
+      <addaction name="url_asc"/>
+      <addaction name="lastused_asc"/>
+     </widget>
+     <widget class="QMenu" name="menuDescending">
+      <property name="title">
+       <string>Descending...</string>
+      </property>
+      <addaction name="title_dsc"/>
+      <addaction name="usr_dsc"/>
+      <addaction name="url_dsc"/>
+      <addaction name="lastused_dsc"/>
+     </widget>
+     <addaction name="menuAscending"/>
+     <addaction name="menuDescending"/>
+    </widget>
+    <addaction name="menuSort_By"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuEdit"/>
+   <addaction name="menuView"/>
+  </widget>
+  <action name="actionNew_Database">
+   <property name="text">
+    <string>New File</string>
+   </property>
+  </action>
+  <action name="actionOpen_Database">
+   <property name="text">
+    <string>Open File</string>
+   </property>
+  </action>
+  <action name="actionSave">
+   <property name="text">
+    <string>Save</string>
+   </property>
+  </action>
+  <action name="actionAdd_Entry">
+   <property name="text">
+    <string>Add Entry</string>
+   </property>
+  </action>
+  <action name="actionEdit_Entry">
+   <property name="text">
+    <string>Edit Entry</string>
+   </property>
+  </action>
+  <action name="actionDelete_Entry">
+   <property name="text">
+    <string>Delete Entry</string>
+   </property>
+  </action>
+  <action name="title_asc">
+   <property name="text">
+    <string>Title</string>
+   </property>
+  </action>
+  <action name="usr_asc">
+   <property name="text">
+    <string>Username</string>
+   </property>
+  </action>
+  <action name="url_asc">
+   <property name="text">
+    <string>URL</string>
+   </property>
+  </action>
+  <action name="title_dsc">
+   <property name="text">
+    <string>Title</string>
+   </property>
+  </action>
+  <action name="usr_dsc">
+   <property name="text">
+    <string>Username</string>
+   </property>
+  </action>
+  <action name="url_dsc">
+   <property name="text">
+    <string>URL</string>
+   </property>
+  </action>
+  <action name="lastused_asc">
+   <property name="text">
+    <string>Last Used</string>
+   </property>
+  </action>
+  <action name="lastused_dsc">
+   <property name="text">
+    <string>Last Used</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

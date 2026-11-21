@@ -1,0 +1,4 @@
+Passwords for the test databases:
+
+entries_test1 - 1234567890
+entries_test2 - qwertyuiop

@@ -1,16 +1,22 @@
+import sys
 from datetime import datetime
 from pathlib import Path
-import sys
 
-from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QLineEdit, QDialogButtonBox, QTableWidgetItem
-from PyQt6.QtGui import QIcon
 from PyQt6 import uic
+from PyQt6.QtGui import QIcon
+from PyQt6.QtWidgets import (
+    QApplication,
+    QDialogButtonBox,
+    QLineEdit,
+    QMainWindow,
+    QPushButton,
+    QTableWidgetItem,
+)
 
-from Stable_load_main_editor import main_editor_ui
-from popup_module import popup_qlabel
-from passman_crypt import encrypt_json
 from bundle_paths import bundled_ui_path
-
+from passman_crypt import encrypt_json
+from popup_module import popup_qlabel
+from Stable_load_main_editor import main_editor_ui
 
 
 class create_db_ui(QMainWindow):
@@ -61,7 +67,7 @@ class create_db_ui(QMainWindow):
                 new_db_name = self.dbname_box.text().replace(" ", "")
                 initial_master_pw = self.initial_pw_box.text().replace(" ", "")
                 confirm_master_pw = self.confirm_pw_box.text().replace(" ", "")
-                
+
                 # Check if database name contains invalid symbols
                 dbname_chars = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM1234567890-_"
                 chars_valid = False

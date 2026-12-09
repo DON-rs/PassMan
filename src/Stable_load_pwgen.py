@@ -1,10 +1,19 @@
 import sys
 
-from PyQt6.QtWidgets import QApplication, QPushButton, QPlainTextEdit, QSpinBox, QWidget, QLabel
-from PyQt6.QtGui import QIcon
 from PyQt6 import uic
-from passgen_logic import func_pwgen
+from PyQt6.QtGui import QIcon
+from PyQt6.QtWidgets import (
+    QApplication,
+    QLabel,
+    QPlainTextEdit,
+    QPushButton,
+    QSpinBox,
+    QWidget,
+)
+
 from bundle_paths import bundled_ui_path
+from passgen_logic import func_pwgen
+
 
 class pwgen_main_ui(QWidget):
     # Type Hints (tokens of dynamically injected attributes can't be statically analysed by IDEs)

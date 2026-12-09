@@ -1,15 +1,21 @@
+import sys
 from datetime import datetime
 from pathlib import Path
-import sys
 
-from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QLineEdit, QDialogButtonBox, QTableWidgetItem
-from PyQt6.QtGui import QIcon
 from PyQt6 import uic
+from PyQt6.QtGui import QIcon
+from PyQt6.QtWidgets import (
+    QApplication,
+    QDialogButtonBox,
+    QLineEdit,
+    QMainWindow,
+    QPushButton,
+    QTableWidgetItem,
+)
 
-from popup_module import popup_qlabel
-from passman_crypt import encrypt_json
 from bundle_paths import bundled_ui_path
-
+from passman_crypt import encrypt_json
+from popup_module import popup_qlabel
 
 
 class embed_createdb(QMainWindow):
@@ -19,7 +25,7 @@ class embed_createdb(QMainWindow):
     confirm_pw_box : QLineEdit
     eye_button : QPushButton
     confirmBox : QDialogButtonBox
-    
+
     dbs_passman = bundled_ui_path("dbs_passman")
     gui_files = bundled_ui_path("src/GUI_FILES")
     gui_svgs = bundled_ui_path("src/GUI_SVGS")

@@ -1,4 +1,4 @@
-## Self-Note: Found a (potential) issue for Linux users, don't follow this if the app opens properly
+# Self-Note: Found a (potential) issue for Linux users, don't follow this if the app opens properly
 
 On Linux Mint, I ran the executable through the terminal and saw this:
 ```bash
@@ -18,8 +18,10 @@ Some additional packages (add them just in case):
 ```bash
 sudo apt install libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xfixes0 libxcb-xinerama0 libxkbcommon-x11-0
 ```
----
-## Issue Kanban:
+
+-----
+
+# Issue Kanban:
 
 ## Fixed:
 - 
@@ -29,4 +31,4 @@ sudo apt install libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxc
 
 ## Found:
 - The main editor window does not show up maximised, even though showMaximized() is used
-    - I probably scaled it wrong in Qt Creator, will set it up on Mint later to fix
+  - I probably scaled it wrong in Qt Creator, will set it up on Mint later to fix

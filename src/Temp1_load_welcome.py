@@ -1,12 +1,12 @@
 import sys
 
-from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton
 from PyQt6 import uic
+from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton
 
-from Stable_load_startup_opendb import open_db_ui
-from Stable_load_startup_createdb import create_db_ui
 from bundle_paths import bundled_ui_path
-    
+from Stable_load_startup_createdb import create_db_ui
+from Stable_load_startup_opendb import open_db_ui
+
 
 class welcome_screen_ui(QMainWindow):
     # Type Hints (dynamically injected attributes can't be statically analysed by IDEs)

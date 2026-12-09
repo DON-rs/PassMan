@@ -1,15 +1,22 @@
-from pathlib import Path
 import sys
+from pathlib import Path
 
-from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QLineEdit, QDialogButtonBox, QFileDialog, QTableWidgetItem
-from PyQt6.QtGui import QIcon
 from PyQt6 import uic
+from PyQt6.QtGui import QIcon
+from PyQt6.QtWidgets import (
+    QApplication,
+    QDialogButtonBox,
+    QFileDialog,
+    QLineEdit,
+    QMainWindow,
+    QPushButton,
+    QTableWidgetItem,
+)
 
-from Temp1_load_main_editor import main_editor_ui
-from popup_module import popup_qlabel
-from passman_crypt import decrypt_passman
 from bundle_paths import bundled_ui_path
-
+from passman_crypt import decrypt_passman
+from popup_module import popup_qlabel
+from Temp1_load_main_editor import main_editor_ui
 
 
 class open_db_ui(QMainWindow):
@@ -132,11 +139,11 @@ class open_db_ui(QMainWindow):
                                 self.db_view.db_table.setItem(row, 3, QTableWidgetItem(str(pdb_json[title_arr[row]]["url"])))
                                 self.db_view.db_table.setItem(row, 4, QTableWidgetItem(str(pdb_json[title_arr[row]]["last_used"])))
                                 self.db_view.db_table.setItem(row, 5, QTableWidgetItem(str(pdb_json[title_arr[row]]["notes"])))
-                            
+
                             # Clean data after loading
                             pdb_json.clear()
                             del pdb_json
-                            
+
                             self.editor_window.setWindowTitle(f"PassMan / Main Editor / {opened_db_name}")
                             self.editor_window.showMaximized()
                             self.close()

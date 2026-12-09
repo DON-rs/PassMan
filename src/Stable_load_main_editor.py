@@ -1,19 +1,27 @@
+import sys
 from datetime import datetime
 from pathlib import Path
-import sys
 
-from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QPushButton, QLineEdit, QPlainTextEdit, QDialogButtonBox, QMenu, QDialog
-from PyQt6.QtGui import QAction, QIcon, QCursor
 from PyQt6 import uic
+from PyQt6.QtGui import QAction, QCursor, QIcon
+from PyQt6.QtWidgets import (
+    QApplication,
+    QDialog,
+    QDialogButtonBox,
+    QLineEdit,
+    QMainWindow,
+    QMenu,
+    QPlainTextEdit,
+    QPushButton,
+    QVBoxLayout,
+)
 
-from Stable_load_dbeditor import db_editor_ui
-from Stable_load_pwgen import pwgen_main_ui
-from Stable_load_ppgen import ppgen_main_ui
-
-from popup_module import popup_qlabel
-from passman_crypt import encrypt_json
-from passman_crypt import decrypt_passman
 from bundle_paths import bundled_ui_path
+from passman_crypt import decrypt_passman, encrypt_json
+from popup_module import popup_qlabel
+from Stable_load_dbeditor import db_editor_ui
+from Stable_load_ppgen import ppgen_main_ui
+from Stable_load_pwgen import pwgen_main_ui
 
 
 class add_entry_ui(QMainWindow):
@@ -25,7 +33,7 @@ class add_entry_ui(QMainWindow):
     notes_inpbox : QPlainTextEdit
     eye_button : QPushButton
     confirmBox : QDialogButtonBox
-    
+
     gui_files = bundled_ui_path("src/GUI_FILES")
     gui_svgs = bundled_ui_path("src/GUI_SVGS")
 
@@ -249,7 +257,7 @@ class confirm_save_ui(QDialog):
     master_pw_box : QLineEdit
     eye_button : QPushButton
     confirmBox : QDialogButtonBox
-    
+
     dbs_passman = bundled_ui_path("dbs_passman")
     gui_files = bundled_ui_path("src/GUI_FILES")
     gui_svgs = bundled_ui_path("src/GUI_SVGS")

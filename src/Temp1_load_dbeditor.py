@@ -1,13 +1,14 @@
-from PyQt6.QtWidgets import QApplication, QWidget, QTableWidget, QTableWidgetItem
-from PyQt6.QtCore import Qt
 from PyQt6 import uic
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import QApplication, QTableWidget, QTableWidgetItem, QWidget
 
 from bundle_paths import bundled_ui_path
+
 
 class db_editor_ui(QWidget):
     # Type Hints (dynamically injected attributes can't be statically analysed by IDEs)
     db_table : QTableWidget
-    
+
     gui_files = bundled_ui_path("src/GUI_FILES")
 
     def __init__(self):

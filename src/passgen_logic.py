@@ -1,5 +1,6 @@
 from random import randint, sample
 
+
 # Generates a string based on chosen character sets using (random)
 def func_pwgen(
     pass_len,

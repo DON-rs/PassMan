@@ -1,8 +1,9 @@
-from PyQt6.QtWidgets import QLabel
-from PyQt6.QtGui import QIcon
 from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QIcon
+from PyQt6.QtWidgets import QLabel
 
 from bundle_paths import bundled_ui_path
+
 
 # For error / notice pop-ups
 def popup_qlabel(

@@ -18,3 +18,15 @@ Some additional packages (add them just in case):
 ```bash
 sudo apt install libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xfixes0 libxcb-xinerama0 libxkbcommon-x11-0
 ```
+---
+## Issue Kanban:
+
+## Fixed:
+- 
+
+## Needs change:
+- 
+
+## Found:
+- The main editor window does not show up maximised, even though showMaximized() is used
+    - I probably scaled it wrong in Qt Creator, will set it up on Mint later to fix

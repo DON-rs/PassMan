@@ -1,14 +1,21 @@
-from pathlib import Path
 import sys
+from pathlib import Path
 
-from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QLineEdit, QDialogButtonBox, QFileDialog, QTableWidgetItem
-from PyQt6.QtGui import QIcon
 from PyQt6 import uic
+from PyQt6.QtGui import QIcon
+from PyQt6.QtWidgets import (
+    QApplication,
+    QDialogButtonBox,
+    QFileDialog,
+    QLineEdit,
+    QMainWindow,
+    QPushButton,
+    QTableWidgetItem,
+)
 
-from popup_module import popup_qlabel
-from passman_crypt import decrypt_passman
 from bundle_paths import bundled_ui_path
-
+from passman_crypt import decrypt_passman
+from popup_module import popup_qlabel
 
 
 class embed_opendb(QMainWindow):
@@ -18,7 +25,7 @@ class embed_opendb(QMainWindow):
     opendb_button : QPushButton
     eye_button : QPushButton
     confirmBox : QDialogButtonBox
-    
+
     dbs_passman = bundled_ui_path("dbs_passman")
     gui_files = bundled_ui_path("src/GUI_FILES")
     gui_svgs = bundled_ui_path("src/GUI_SVGS")
@@ -134,11 +141,11 @@ class embed_opendb(QMainWindow):
                                 self.db_view.db_table.setItem(row, 3, QTableWidgetItem(str(pdb_json[title_arr[row]]["url"])))
                                 self.db_view.db_table.setItem(row, 4, QTableWidgetItem(str(pdb_json[title_arr[row]]["last_used"])))
                                 self.db_view.db_table.setItem(row, 5, QTableWidgetItem(str(pdb_json[title_arr[row]]["notes"])))
-                            
+
                             # Clean data after loading
                             pdb_json.clear()
                             del pdb_json
-                            
+
                             self.new_editor.setWindowTitle(f"PassMan / Main Editor / {opened_db_name}")
                             self.new_editor.showMaximized()
                             self.current_editor.close()

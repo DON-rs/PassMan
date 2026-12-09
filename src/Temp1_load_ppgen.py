@@ -1,12 +1,22 @@
+import sys
 from os import remove
 from pathlib import Path
-import sys
 
-from PyQt6.QtWidgets import QApplication, QWidget, QSpinBox, QPushButton, QPlainTextEdit, QLineEdit, QComboBox, QFileDialog
-from PyQt6.QtGui import QIcon, QColor, QSyntaxHighlighter
 from PyQt6 import uic
-from passgen_logic import func_ppgen
+from PyQt6.QtGui import QColor, QIcon, QSyntaxHighlighter
+from PyQt6.QtWidgets import (
+    QApplication,
+    QComboBox,
+    QFileDialog,
+    QLineEdit,
+    QPlainTextEdit,
+    QPushButton,
+    QSpinBox,
+    QWidget,
+)
+
 from bundle_paths import bundled_ui_path
+from passgen_logic import func_ppgen
 
 
 class separator_highlighter(QSyntaxHighlighter):
@@ -43,12 +53,12 @@ class ppgen_main_ui(QWidget):
     del_list : QPushButton
     add_list : QPushButton
     wordlist_combobox: QComboBox
-    
+
     custom_wordlists = bundled_ui_path("custom_wordlists")
     base_wordlists = bundled_ui_path("src/base_wordlists")
     gui_files = bundled_ui_path("src/GUI_FILES")
     gui_svgs = bundled_ui_path("src/GUI_SVGS")
-    
+
     def __init__(self):
         super().__init__()
         uic.loadUi(f"{self.gui_files}/passgen_component/ppgen.ui", self)
@@ -77,7 +87,7 @@ class ppgen_main_ui(QWidget):
         )
         self.generated_passphrase = self.ppgen_output[0]
         self.separator_indices = self.ppgen_output[1]
-        
+
         self.output_box.setPlainText(self.generated_passphrase)
 
         # Masks output when eye_button = Checked
@@ -266,7 +276,7 @@ class ppgen_main_ui(QWidget):
             Path(self.base_wordlists).absolute(),
         ):
             print("ParentDir not (custom_wordlist AND src/base_wordlists)")
-            
+
             if Path(f"{self.custom_wordlists}/{wl_filename}").exists() and Path(f"{self.custom_wordlists}/{wl_filename}").is_file():
                 print("Duplicate file name -> ignore wordlist")
             else:
@@ -309,7 +319,7 @@ class ppgen_main_ui(QWidget):
 
         # Restrict to only search in custom_wordlists
         if Path(removelist_dir).parent == Path(self.custom_wordlists).absolute():
-            
+
             if Path(f"{self.custom_wordlists}/{wl_filename}").exists() and Path(f"{self.custom_wordlists}/{wl_filename}").is_file():
 
                 remove(Path(removelist_dir).absolute())

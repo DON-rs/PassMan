@@ -10,9 +10,8 @@ from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
 def encrypt_json(
     data: dict | list,
     master_password: str,
-    salt: bytes = None
-) -> bytes:
-
+    salt: bytes | None = None
+):
     if salt is None:
         salt = os.urandom(16)
 

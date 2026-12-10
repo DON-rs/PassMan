@@ -33,7 +33,7 @@ class embed_createdb(QMainWindow):
     def __init__(self, current_editor):
         super().__init__()
         uic.loadUi(f"{self.gui_files}/user_auth_component/create_database.ui", self)
-        from Stable_load_main_editor import main_editor_ui
+        from load_main_editor import main_editor_ui
         self.current_editor = current_editor
         self.new_editor = main_editor_ui()
         self.db_view = self.new_editor.embedded_dbviewer
@@ -109,7 +109,7 @@ class embed_createdb(QMainWindow):
                                 }
                             }
                             self.db_view.db_table.setRowCount(1)
-                            self.db_view.db_table.setItem(0, 0, QTableWidgetItem(str(list(current_state)[0])))
+                            self.db_view.db_table.setItem(0, 0, QTableWidgetItem(str(next(iter(current_state)))))
                             self.db_view.db_table.setItem(0, 1, QTableWidgetItem(str(current_state["Example title"]["username"])))
                             self.db_view.db_table.setItem(0, 2, QTableWidgetItem(str(current_state["Example title"]["passval"])))
                             self.db_view.db_table.setItem(0, 3, QTableWidgetItem(str(current_state["Example title"]["url"])))

@@ -4,8 +4,8 @@ from PyQt6 import uic
 from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton
 
 from bundle_paths import bundled_ui_path
-from Stable_load_startup_createdb import create_db_ui
-from Stable_load_startup_opendb import open_db_ui
+from load_startup_createdb import create_db_ui
+from load_startup_opendb import open_db_ui
 
 
 class welcome_screen_ui(QMainWindow):

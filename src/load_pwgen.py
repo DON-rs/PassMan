@@ -124,9 +124,11 @@ class pwgen_main_ui(QWidget):
 
     def toggle_charsets(self, checked):
         # If any toggle is off,  makes sure at least one toggle stays on
-        if not checked:
+
+        if (
+            not checked and
             # Check if all toggles are off
-            if not any([
+            not any([
                 self.toggle_uppercase.isChecked(),
                 self.toggle_lowercase.isChecked(),
                 self.toggle_digits.isChecked(),
@@ -136,9 +138,10 @@ class pwgen_main_ui(QWidget):
                 self.toggle_line_symbols.isChecked(),
                 self.toggle_op_symbols.isChecked(),
                 self.toggle_misc_symbols.isChecked(),
-            ]):
-                # Re-check the toggle that was just unchecked to prevent all off
-                self.sender().setChecked(True)
+            ])
+        ):
+            # Re-check the toggle that was just unchecked to prevent all off
+            self.sender().setChecked(True)
 
         self.add_upper = self.toggle_uppercase.isChecked()
         self.add_lower = self.toggle_lowercase.isChecked()

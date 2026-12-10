@@ -12,5 +12,5 @@
 
 if __name__ == "__main__":
     # Execution block for the welcome screen
-    from Stable_load_welcome import run
+    from load_welcome import run
     run()

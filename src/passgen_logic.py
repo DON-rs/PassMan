@@ -87,9 +87,9 @@ def func_pwgen(
         current_charset_temp = set(current_charset)
         custom_exclude_temp = set(custom_exclude)
 
-        for charset in char_sets:
+        for charset, value in char_sets.items():
             # Check if current character set is a subset of the exclusion field
-            if set(char_sets[charset]) <= set(custom_exclude_temp):
+            if set(value) <= set(custom_exclude_temp):
                 toggle_lock_states[charset] = True
 
         current_charset_temp -= custom_exclude_temp

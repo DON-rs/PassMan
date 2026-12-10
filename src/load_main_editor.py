@@ -17,11 +17,11 @@ from PyQt6.QtWidgets import (
 )
 
 from bundle_paths import bundled_ui_path
+from load_dbeditor import db_editor_ui
+from load_ppgen import ppgen_main_ui
+from load_pwgen import pwgen_main_ui
 from passman_crypt import decrypt_passman, encrypt_json
 from popup_module import popup_qlabel
-from Stable_load_dbeditor import db_editor_ui
-from Stable_load_ppgen import ppgen_main_ui
-from Stable_load_pwgen import pwgen_main_ui
 
 
 class add_entry_ui(QMainWindow):
@@ -411,7 +411,7 @@ class main_editor_ui(QMainWindow):
 
     # Summons Create Database menu
     def new_database_integrated(self):
-        from Stable_load_editor_createdb import embed_createdb
+        from load_editor_createdb import embed_createdb
         self.embedded_create = embed_createdb(self)
         self.embedded_create.show()
         # Use separate load file for within Main Editor
@@ -419,7 +419,7 @@ class main_editor_ui(QMainWindow):
 
     # Summons Open Database menu
     def open_database_integrated(self):
-        from Stable_load_editor_opendb import embed_opendb
+        from load_editor_opendb import embed_opendb
         self.embedded_open = embed_opendb(self)
         self.embedded_open.show()
         # Use separate load file for within Main Editor

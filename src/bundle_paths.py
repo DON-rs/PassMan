@@ -1,5 +1,7 @@
-import sys
 import os
+import sys
+
+
 def bundled_ui_path(ui_file):
     # Uses bundled path if frozen is True
     if getattr(sys, "frozen", False):

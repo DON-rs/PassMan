@@ -14,9 +14,9 @@ from PyQt6.QtWidgets import (
 )
 
 from bundle_paths import bundled_ui_path
+from load_main_editor import main_editor_ui
 from passman_crypt import encrypt_json
 from popup_module import popup_qlabel
-from Stable_load_main_editor import main_editor_ui
 
 
 class create_db_ui(QMainWindow):
@@ -118,7 +118,7 @@ class create_db_ui(QMainWindow):
                                     }
                                 }
                                 self.db_view.db_table.setRowCount(1)
-                                self.db_view.db_table.setItem(0, 0, QTableWidgetItem(str(list(current_state)[0])))
+                                self.db_view.db_table.setItem(0, 0, QTableWidgetItem(str(next(iter(current_state)))))
                                 self.db_view.db_table.setItem(0, 1, QTableWidgetItem(str(current_state["Example title"]["username"])))
                                 self.db_view.db_table.setItem(0, 2, QTableWidgetItem(str(current_state["Example title"]["passval"])))
                                 self.db_view.db_table.setItem(0, 3, QTableWidgetItem(str(current_state["Example title"]["url"])))

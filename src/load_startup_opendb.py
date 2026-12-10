@@ -14,11 +14,12 @@ from PyQt6.QtWidgets import (
 )
 
 from bundle_paths import bundled_ui_path
+from load_main_editor import main_editor_ui
 from passman_crypt import decrypt_passman
 from popup_module import popup_qlabel
 
 
-class embed_opendb(QMainWindow):
+class open_db_ui(QMainWindow):
     # Type Hints (dynamically injected attributes can't be statically analysed by IDEs)
     dbname_box : QLineEdit
     master_pw_box : QLineEdit
@@ -30,15 +31,12 @@ class embed_opendb(QMainWindow):
     gui_files = bundled_ui_path("src/GUI_FILES")
     gui_svgs = bundled_ui_path("src/GUI_SVGS")
 
-
-
-    def __init__(self, current_editor):
+    def __init__(self):
         super().__init__()
         uic.loadUi(f"{self.gui_files}/user_auth_component/open_database.ui", self)
-        from Stable_load_main_editor import main_editor_ui
-        self.current_editor = current_editor
-        self.new_editor = main_editor_ui()
-        self.db_view = self.new_editor.embedded_dbviewer
+
+        self.editor_window = main_editor_ui()
+        self.db_view = self.editor_window.embedded_dbviewer
 
         # Show / hides pass value field
         self.eye_button.toggled.connect(self.passval_mask_toggle)
@@ -146,9 +144,8 @@ class embed_opendb(QMainWindow):
                             pdb_json.clear()
                             del pdb_json
 
-                            self.new_editor.setWindowTitle(f"PassMan / Main Editor / {opened_db_name}")
-                            self.new_editor.showMaximized()
-                            self.current_editor.close()
+                            self.editor_window.setWindowTitle(f"PassMan / Main Editor / {opened_db_name}")
+                            self.editor_window.showMaximized()
                             self.close()
 
                         except ValueError as err:
@@ -170,7 +167,7 @@ class embed_opendb(QMainWindow):
 def run():
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
-    open_db_window = embed_opendb()
+    open_db_window = open_db_ui()
     open_db_window.show()
     app.exec()
 

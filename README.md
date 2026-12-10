@@ -24,11 +24,12 @@ sudo apt install libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxc
 # Issue Kanban:
 
 ## Fixed:
-- 
+-
 
 ## Needs change:
-- 
+- Combine Temp1 and Stable copies into one source copy (there is a repo now)
+- Add PyInstaller `.zip` to Releases
 
 ## Found:
-- The main editor window does not show up maximised, even though showMaximized() is used
+- `Linux Mint/GTK`: The main editor window does not show up maximised, even though `showMaximized()` is used
   - I probably scaled it wrong in Qt Creator, will set it up on Mint later to fix

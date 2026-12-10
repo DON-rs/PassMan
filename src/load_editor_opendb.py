@@ -35,7 +35,7 @@ class embed_opendb(QMainWindow):
     def __init__(self, current_editor):
         super().__init__()
         uic.loadUi(f"{self.gui_files}/user_auth_component/open_database.ui", self)
-        from Stable_load_main_editor import main_editor_ui
+        from load_main_editor import main_editor_ui
         self.current_editor = current_editor
         self.new_editor = main_editor_ui()
         self.db_view = self.new_editor.embedded_dbviewer

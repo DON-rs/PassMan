@@ -31,5 +31,7 @@ sudo apt install libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxc
 - Add PyInstaller `.zip` to Releases
 
 ## Found:
-- `Linux Mint/GTK`: The main editor window does not show up maximised, even though `showMaximized()` is used
+- `Linux Mint / GTK-based DEs`: The main editor window does not show up maximised, even though `showMaximized()` is used
   - I probably scaled it wrong in Qt Creator, will set it up on Mint later to fix
+<br><br>
+- `Arch Linux / Qt-based DEs`: The file dialog is all white, I thought QFileDialog() would use the native file dialog but somehow it didn't fall back.

@@ -1,3 +1,5 @@
+blah blah blah
+
 # Self-Note: Found a (potential) issue for Linux users, don't follow this if the app opens properly
 
 On Linux Mint, I ran the executable through the terminal and saw this:

@@ -33,3 +33,8 @@ sudo apt install libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxc
 ## Found:
 - `Linux Mint/GTK`: The main editor window does not show up maximised, even though `showMaximized()` is used
   - I probably scaled it wrong in Qt Creator, will set it up on Mint later to fix
+
+- (Adding / Editing Entries) - notes field should be optional
+  - Even better, just have one Description field for all the metadata
+    - **Username** | **Password** | **Description**
+  - Users would likely not even use (or want) these separate fields anyway

@@ -58,15 +58,21 @@ class open_db_ui(QMainWindow):
 
     # Opens dialog to select vault
     def opendb_dialog(self):
-        opendb_dir, _ = QFileDialog.getOpenFileName(
+
+        # Can't get native dialog to appear consistently, so resort to styling fallback (Qt internal dialog)
+        dialog = QFileDialog(
             parent=self,
             caption="Open PassMan Vault",
             directory=f"{self.dbs_passman}",
             filter="PassMan Vaults (*.pm_vault)",
-            initialFilter="PassMan Vaults (*.pm_vault)",
-            options=(QFileDialog.Option.ReadOnly),
         )
-        print(f"DBExternalAbsPath: {opendb_dir}")
+        dialog.setFileMode(QFileDialog.FileMode.ExistingFile)
+        dialog.setOption(QFileDialog.Option.ReadOnly)
+        dialog.setStyleSheet("QWidget { color: black; background-color: #f0f0f0; }")
+
+        if dialog.exec():
+            opendb_dir = dialog.selectedFiles()[0]
+            print(f"DBExternalAbsPath: {opendb_dir}")
 
         db_filename = Path(opendb_dir).stem
         # Exits if no file selected
@@ -166,7 +172,7 @@ class open_db_ui(QMainWindow):
 # Execution block
 def run():
     app = QApplication(sys.argv)
-    app.setStyle("Fusion")
+    app.setStyle("Breeze")
     open_db_window = open_db_ui()
     open_db_window.show()
     app.exec()

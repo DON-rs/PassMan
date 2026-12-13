@@ -254,16 +254,21 @@ class ppgen_main_ui(QWidget):
     # Adds wordlist to database
     def add_wordlist(self):
         # Open explorer popup, select wordlist and add wordlist directory to the combo list
-        addlist_dir, _ = QFileDialog.getOpenFileName(
+
+        # Can't get native dialog to appear consistently, so resort to styling fallback (Qt internal dialog)
+        dialog = QFileDialog(
             parent=self,
-            caption="Add Custom Wordlist",
-            filter="Wordlists, Text Files (*.wordlist *.txt);;Wordlist Files (*.wordlist);;Text Files (*.txt)",
-            initialFilter="Wordlists, Text Files (*.wordlist *.txt)",
-            options=(
-                QFileDialog.Option.ReadOnly
-            )
+            caption="Open PassMan Vault",
+            directory=f"{self.wordlist_dir}",
+            filter="PassMan Vaults (*.pm_vault)",
         )
-        print(f"WLExternalAbsPath: {addlist_dir}")
+        dialog.setFileMode(QFileDialog.FileMode.ExistingFile)
+        dialog.setOption(QFileDialog.Option.ReadOnly)
+        dialog.setStyleSheet("QWidget { color: black; background-color: #f0f0f0; }")
+
+        if dialog.exec():
+            addlist_dir = dialog.selectedFiles()[0]
+            print(f"DBExternalAbsPath: {addlist_dir}")
 
         wl_filename = Path(addlist_dir).name
         # Exits if no file selected

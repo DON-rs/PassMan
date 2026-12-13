@@ -172,7 +172,7 @@ class open_db_ui(QMainWindow):
 # Execution block
 def run():
     app = QApplication(sys.argv)
-    app.setStyle("Breeze")
+    app.setStyle("Fusion")
     open_db_window = open_db_ui()
     open_db_window.show()
     app.exec()

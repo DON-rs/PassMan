@@ -29,7 +29,6 @@ sudo apt install libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxc
 - It never ends 😭
 
 ## Needs change:
-- Add PyInstaller `.zip` to Releases
 - 📌 (Arch Linux / QT-based DEs): **QFileDialog is still not native (Dolphin dialog), but as a compromise I have applied manual styling to make the text more readable.**
 
 ## Found:

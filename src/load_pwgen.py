@@ -5,6 +5,7 @@ from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import (
     QApplication,
     QLabel,
+    QLineEdit,
     QPlainTextEdit,
     QPushButton,
     QSpinBox,
@@ -17,7 +18,7 @@ from passgen_logic import func_pwgen
 
 class pwgen_main_ui(QWidget):
     # Type Hints (tokens of dynamically injected attributes can't be statically analysed by IDEs)
-    output_box : QPlainTextEdit
+    output_box : QLineEdit
     eye_button : QPushButton
     regen_button : QPushButton
     copy_button: QPushButton
@@ -86,7 +87,7 @@ class pwgen_main_ui(QWidget):
             self.custom_exclude,
         )
         self.generated_password = self.pwgen_output[0]
-        self.output_box.setPlainText(self.generated_password)
+        self.output_box.setText(self.generated_password)
 
         # Toggle inclusion of uppercase
         self.toggle_uppercase.toggled.connect(self.toggle_charsets)
@@ -168,18 +169,18 @@ class pwgen_main_ui(QWidget):
             self.custom_exclude,
         )
         self.generated_password = self.pwgen_output[0]
-        self.output_box.setPlainText(self.generated_password)
+        self.output_box.setText(self.generated_password)
+
 
     # Masks output when eye_button = Checked
     def output_mask_toggle(self, checked):
-        original_txt = self.generated_password
-        mask = "*" * len(original_txt)
         if checked:
             self.eye_button.setIcon(QIcon(f"{self.gui_svgs}/eye_off.svg"))
-            self.output_box.setPlainText(mask)
+            self.output_box.setEchoMode(QLineEdit.EchoMode.Password)
         else:
             self.eye_button.setIcon(QIcon(f"{self.gui_svgs}/eye_on.svg"))
-            self.output_box.setPlainText(original_txt)
+            self.output_box.setEchoMode(QLineEdit.EchoMode.Normal)
+
 
     # Regenerates output
     def regen_output(self):
@@ -199,11 +200,13 @@ class pwgen_main_ui(QWidget):
                 self.custom_exclude,
             )
             self.generated_password = self.pwgen_output[0]
-            self.output_box.setPlainText(self.generated_password)
+            self.output_box.setText(self.generated_password)
             self.eye_button.setChecked(False)
+
 
     def copy_output(self):
         QApplication.clipboard().setText(self.generated_password)
+
 
     # Updates length of output
     def update_len(self, value):
@@ -225,8 +228,9 @@ class pwgen_main_ui(QWidget):
                 self.custom_exclude,
             )
             self.generated_password = self.pwgen_output[0]
-            self.output_box.setPlainText(self.generated_password)
+            self.output_box.setText(self.generated_password)
             self.eye_button.setChecked(False)
+
 
     # Includes user-typed characters in the composite character_set
     def add_custom_chars(self):
@@ -246,7 +250,8 @@ class pwgen_main_ui(QWidget):
             self.custom_exclude,
         )
         self.generated_password = self.pwgen_output[0]
-        self.output_box.setPlainText(self.generated_password)
+        self.output_box.setText(self.generated_password)
+
 
     # Excludes user-typed characters from the composite character set
     def remove_custom_chars(self):
@@ -265,7 +270,6 @@ class pwgen_main_ui(QWidget):
             self.add_misc_symbols,
             self.custom_include,
             self.custom_exclude,
-
         )
         self.generated_password = self.pwgen_output[0]
 
@@ -290,7 +294,7 @@ class pwgen_main_ui(QWidget):
         else:
             self.fallback_status.setText("Fallback Status: DISABLED")
 
-        self.output_box.setPlainText(self.generated_password)
+        self.output_box.setText(self.generated_password)
 
 
 

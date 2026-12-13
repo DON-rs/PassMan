@@ -9,7 +9,6 @@ from PyQt6.QtWidgets import (
     QComboBox,
     QFileDialog,
     QLineEdit,
-    QPlainTextEdit,
     QPushButton,
     QSpinBox,
     QWidget,
@@ -43,7 +42,7 @@ class separator_highlighter(QSyntaxHighlighter):
 
 class ppgen_main_ui(QWidget):
     # Type Hints (tokens of dynamically injected attributes can't be statically analysed by IDEs)
-    output_box : QPlainTextEdit
+    output_box : QLineEdit
     eye_button : QPushButton
     regen_button : QPushButton
     copy_button : QPushButton
@@ -88,7 +87,7 @@ class ppgen_main_ui(QWidget):
         self.generated_passphrase = self.ppgen_output[0]
         self.separator_indices = self.ppgen_output[1]
 
-        self.output_box.setPlainText(self.generated_passphrase)
+        self.output_box.setText(self.generated_passphrase)
 
         # Masks output when eye_button = Checked
         self.eye_button.toggled.connect(self.output_mask_toggle)
@@ -112,19 +111,12 @@ class ppgen_main_ui(QWidget):
 
     # Masks output when eye_button = Checked
     def output_mask_toggle(self, checked):
-        original_txt = self.generated_passphrase
-        mask = "*" * len(original_txt)
         if checked:
             self.eye_button.setIcon(QIcon(f"{self.gui_svgs}/eye_off.svg"))
-            self.output_box.setPlainText(mask)
+            self.output_box.setEchoMode(QLineEdit.EchoMode.Password)
         else:
             self.eye_button.setIcon(QIcon(f"{self.gui_svgs}/eye_on.svg"))
-            self.output_box.setPlainText(original_txt)
-
-            if self.separator_char != "":
-                # Apply highlight to separators
-                highlighter = separator_highlighter(self.output_box.document())
-                highlighter.set_marked_indices(self.separator_indices)
+            self.output_box.setEchoMode(QLineEdit.EchoMode.Normal)
 
 
     # Regenerates output
@@ -139,7 +131,7 @@ class ppgen_main_ui(QWidget):
             self.generated_passphrase = self.ppgen_output[0]
             self.separator_indices = self.ppgen_output[1]
 
-            self.output_box.setPlainText(self.generated_passphrase)
+            self.output_box.setText(self.generated_passphrase)
 
             # Apply highlight if separators exist
             if self.separator_char != "":
@@ -167,7 +159,7 @@ class ppgen_main_ui(QWidget):
             self.generated_passphrase = self.ppgen_output[0]
             self.separator_indices = self.ppgen_output[1]
 
-            self.output_box.setPlainText(self.generated_passphrase)
+            self.output_box.setText(self.generated_passphrase)
 
             # Apply highlight if separators exist
             if self.separator_char != "":
@@ -189,7 +181,7 @@ class ppgen_main_ui(QWidget):
         self.generated_passphrase = self.ppgen_output[0]
         self.separator_indices = self.ppgen_output[1]
 
-        self.output_box.setPlainText(self.generated_passphrase)
+        self.output_box.setText(self.generated_passphrase)
 
         # Apply highlight if separators exist
         if self.separator_char != "":
@@ -211,7 +203,7 @@ class ppgen_main_ui(QWidget):
         self.generated_passphrase = self.ppgen_output[0]
         self.separator_indices = self.ppgen_output[1]
 
-        self.output_box.setPlainText(self.generated_passphrase)
+        self.output_box.setText(self.generated_passphrase)
 
         # Apply highlight if separators exist
         if self.separator_char != "":
@@ -235,7 +227,7 @@ class ppgen_main_ui(QWidget):
             )
             self.generated_passphrase = self.ppgen_output[0]
 
-            self.output_box.setPlainText(self.generated_passphrase)
+            self.output_box.setText(self.generated_passphrase)
             self.eye_button.setChecked(False)
         else:
             self.wordlist_dir = f"{self.custom_wordlists}/{wordlist_name}"
@@ -247,7 +239,7 @@ class ppgen_main_ui(QWidget):
             )
             self.generated_passphrase = self.ppgen_output[0]
 
-            self.output_box.setPlainText(self.generated_passphrase)
+            self.output_box.setText(self.generated_passphrase)
             self.eye_button.setChecked(False)
 
 

@@ -26,10 +26,9 @@ sudo apt install libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxc
 # Issue Kanban:
 
 ## Fixed:
--
+- It never ends 😭
 
 ## Needs change:
-- Combine Temp1 and Stable copies into one source copy (there is a repo now)
 - Add PyInstaller `.zip` to Releases
 - 📌 (Arch Linux / QT-based DEs): **QFileDialog is still not native (Dolphin dialog), but as a compromise I have applied manual styling to make the text more readable.**
 
@@ -41,3 +40,5 @@ sudo apt install libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxc
   - Even better, just have one Description field for all the metadata
     - **Username** | **Password** | **Description**
   - Users would likely not even use (or want) these separate fields anyway
+
+- Fallback Status ENABLED message not updated when fallback toggle is triggered

@@ -3,7 +3,7 @@ from os import remove
 from pathlib import Path
 
 from PyQt6 import uic
-from PyQt6.QtGui import QColor, QIcon, QSyntaxHighlighter
+from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import (
     QApplication,
     QComboBox,
@@ -16,28 +16,6 @@ from PyQt6.QtWidgets import (
 
 from bundle_paths import bundled_ui_path
 from passgen_logic import func_ppgen
-
-
-class separator_highlighter(QSyntaxHighlighter):
-    def __init__(self, document):
-        super().__init__(document)
-        self.marked_indices = []
-
-    def set_marked_indices(self, indices):
-        self.marked_indices = indices
-        self.rehighlight()
-
-    def highlightBlock(self, text):
-        block_pos = self.currentBlock().position()
-        block_end = block_pos + len(text)
-
-        highlight_format = QColor("red")
-
-        for idx in self.marked_indices:
-            if block_pos <= idx < block_end:
-                relative_pos = idx - block_pos
-                self.setFormat(relative_pos, 1, highlight_format)
-
 
 
 class ppgen_main_ui(QWidget):
@@ -65,7 +43,7 @@ class ppgen_main_ui(QWidget):
         # Default generator configuration
         default_word_count = 4
         self.word_count = default_word_count
-        self.separator_char = " "
+        self.separator_char = "-"
         self.wordlist_dir = f"{self.base_wordlists}/eff_large.wordlist"
         self.format_option = 0
 
@@ -133,13 +111,6 @@ class ppgen_main_ui(QWidget):
 
             self.output_box.setText(self.generated_passphrase)
 
-            # Apply highlight if separators exist
-            if self.separator_char != "":
-                highlighter = separator_highlighter(self.output_box.document())
-                highlighter.set_marked_indices(self.separator_indices)
-
-            self.eye_button.setChecked(False)
-
 
     def copy_output(self):
         QApplication.clipboard().setText(self.generated_passphrase)
@@ -161,13 +132,6 @@ class ppgen_main_ui(QWidget):
 
             self.output_box.setText(self.generated_passphrase)
 
-            # Apply highlight if separators exist
-            if self.separator_char != "":
-                highlighter = separator_highlighter(self.output_box.document())
-                highlighter.set_marked_indices(self.separator_indices)
-
-            self.eye_button.setChecked(False)
-
 
     # Updates the separator character (defaults to SPACE)
     def update_separator(self):
@@ -182,11 +146,6 @@ class ppgen_main_ui(QWidget):
         self.separator_indices = self.ppgen_output[1]
 
         self.output_box.setText(self.generated_passphrase)
-
-        # Apply highlight if separators exist
-        if self.separator_char != "":
-            highlighter = separator_highlighter(self.output_box.document())
-            highlighter.set_marked_indices(self.separator_indices)
 
         self.eye_button.setChecked(False)
 
@@ -204,11 +163,6 @@ class ppgen_main_ui(QWidget):
         self.separator_indices = self.ppgen_output[1]
 
         self.output_box.setText(self.generated_passphrase)
-
-        # Apply highlight if separators exist
-        if self.separator_char != "":
-            highlighter = separator_highlighter(self.output_box.document())
-            highlighter.set_marked_indices(self.separator_indices)
 
         self.eye_button.setChecked(False)
 

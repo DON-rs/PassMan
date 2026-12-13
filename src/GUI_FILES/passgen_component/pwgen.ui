@@ -1072,7 +1072,7 @@ font-weight: 550;</string>
            </property>
            <property name="font">
             <font>
-             <family>Consolas</family>
+             <family>Monospace</family>
              <pointsize>12</pointsize>
             </font>
            </property>
@@ -1130,7 +1130,7 @@ font-weight: 550;</string>
            </property>
            <property name="font">
             <font>
-             <family>Consolas</family>
+             <family>Monospace</family>
              <pointsize>12</pointsize>
              <bold>false</bold>
             </font>

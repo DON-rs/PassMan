@@ -201,7 +201,6 @@ class pwgen_main_ui(QWidget):
             )
             self.generated_password = self.pwgen_output[0]
             self.output_box.setText(self.generated_password)
-            self.eye_button.setChecked(False)
 
 
     def copy_output(self):
@@ -229,7 +228,6 @@ class pwgen_main_ui(QWidget):
             )
             self.generated_password = self.pwgen_output[0]
             self.output_box.setText(self.generated_password)
-            self.eye_button.setChecked(False)
 
 
     # Includes user-typed characters in the composite character_set

@@ -71,7 +71,7 @@
        <item>
         <layout class="QHBoxLayout" name="output_hbox">
          <property name="spacing">
-          <number>6</number>
+          <number>8</number>
          </property>
          <property name="leftMargin">
           <number>0</number>
@@ -150,8 +150,8 @@ color: black;</string>
            </property>
            <property name="maximumSize">
             <size>
-             <width>48</width>
-             <height>48</height>
+             <width>40</width>
+             <height>40</height>
             </size>
            </property>
            <property name="autoFillBackground">
@@ -197,8 +197,8 @@ color: black;</string>
            </property>
            <property name="maximumSize">
             <size>
-             <width>48</width>
-             <height>48</height>
+             <width>40</width>
+             <height>40</height>
             </size>
            </property>
            <property name="autoFillBackground">
@@ -241,8 +241,8 @@ color: black;</string>
            </property>
            <property name="maximumSize">
             <size>
-             <width>48</width>
-             <height>48</height>
+             <width>40</width>
+             <height>40</height>
             </size>
            </property>
            <property name="autoFillBackground">
@@ -335,7 +335,7 @@ color: black;</string>
          </property>
          <property name="font">
           <font>
-           <family>Segoe UI</family>
+           <family>Noto Sans</family>
            <pointsize>10</pointsize>
            <bold>false</bold>
           </font>
@@ -627,14 +627,14 @@ selection-color: white;</string>
          </property>
          <property name="maximumSize">
           <size>
-           <width>72</width>
+           <width>56</width>
            <height>35</height>
           </size>
          </property>
          <property name="font">
           <font>
-           <family>Consolas</family>
-           <pointsize>11</pointsize>
+           <family>Noto Sans</family>
+           <pointsize>10</pointsize>
            <fontweight></fontweight>
           </font>
          </property>
@@ -661,7 +661,7 @@ font-weight: 550;</string>
           <enum>Qt::CursorMoveStyle::LogicalMoveStyle</enum>
          </property>
          <property name="clearButtonEnabled">
-          <bool>true</bool>
+          <bool>false</bool>
          </property>
         </widget>
        </item>

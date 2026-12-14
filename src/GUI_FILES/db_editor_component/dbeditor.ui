@@ -150,23 +150,15 @@ color: black;</string>
        </column>
        <column>
         <property name="text">
-         <string>URL</string>
-        </property>
-        <property name="textAlignment">
-         <set>AlignLeading|AlignVCenter</set>
-        </property>
-       </column>
-       <column>
-        <property name="text">
-         <string>Last Used</string>
-        </property>
-        <property name="textAlignment">
-         <set>AlignLeading|AlignVCenter</set>
-        </property>
-       </column>
-       <column>
-        <property name="text">
          <string>Notes</string>
+        </property>
+        <property name="textAlignment">
+         <set>AlignLeading|AlignVCenter</set>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>Last Modified</string>
         </property>
         <property name="textAlignment">
          <set>AlignLeading|AlignVCenter</set>

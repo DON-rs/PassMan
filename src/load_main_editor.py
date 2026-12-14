@@ -29,7 +29,6 @@ class add_entry_ui(QMainWindow):
     title_inpbox : QLineEdit
     usr_inpbox : QLineEdit
     passval_inpbox : QLineEdit
-    url_inpbox : QLineEdit
     notes_inpbox : QPlainTextEdit
     eye_button : QPushButton
     confirmBox : QDialogButtonBox
@@ -64,27 +63,25 @@ class add_entry_ui(QMainWindow):
     # Fetches field inputs to be passed in db_editor_ui.add_record()
     def fetch_adds(self, button):
         if self.confirmBox.standardButton(button) == QDialogButtonBox.StandardButton.Save:
-            # Check if any fields are empty
+            # Check if required fields are empty
             if any([
                 self.title_inpbox.text() == "",
                 self.usr_inpbox.text() == "",
                 self.passval_inpbox.text() == "",
-                self.url_inpbox.text() == "",
-                self.notes_inpbox.toPlainText() == "",
             ]):
                 self.missing_fields_prompt = popup_qlabel(
                     "PassMan - Missing Fields",
-                    "All fields must be completed"
+                    "An entry must have a title, username, and password."
                 )
                 self.missing_fields_prompt.show()
             # Password >= 8 characters
             elif len(self.passval_inpbox.text()) < 8:
                 self.too_short_prompt = popup_qlabel(
                     "PassMan - Password Too Short",
-                    "Password must be 8 characters or longer"
+                    "Password must be 8 characters or longer."
                 )
                 self.too_short_prompt.show()
-            # Checks for duplicate titles
+            # Check for duplicate titles
             else:
                 match_exists = False
                 title_inp = self.title_inpbox.text()
@@ -98,7 +95,7 @@ class add_entry_ui(QMainWindow):
                 if match_exists:
                     self.dupentry_prompt = popup_qlabel(
                         "PassMan - Duplicate Entry Found",
-                        "Use a different title name"
+                        "Use a different title name."
                     )
                     self.dupentry_prompt.show()
                 else:
@@ -106,9 +103,8 @@ class add_entry_ui(QMainWindow):
                         self.title_inpbox.text(),
                         self.usr_inpbox.text(),
                         self.passval_inpbox.text(), # Hidden from view
-                        self.url_inpbox.text(),
-                        datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                         self.notes_inpbox.toPlainText(),
+                        datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                     ]
                     self.db_view.add_record(entry_contents)
                     self.close()
@@ -123,7 +119,6 @@ class edit_entry_ui(QMainWindow):
     title_inpbox : QLineEdit
     usr_inpbox : QLineEdit
     passval_inpbox : QLineEdit
-    url_inpbox : QLineEdit
     notes_inpbox : QPlainTextEdit
     eye_button : QPushButton
     confirmBox : QDialogButtonBox
@@ -143,9 +138,8 @@ class edit_entry_ui(QMainWindow):
             self.title_inpbox,
             self.usr_inpbox,
             self.passval_inpbox,
-            self.url_inpbox,
-            None,
             self.notes_inpbox,
+            None,
         )
         selected_row = self.db_view.db_table.currentRow()
         for col in range(self.db_view.db_table.columnCount()):
@@ -184,19 +178,18 @@ class edit_entry_ui(QMainWindow):
                 self.title_inpbox.text() == "",
                 self.usr_inpbox.text() == "",
                 self.passval_inpbox.text() == "",
-                self.url_inpbox.text() == "",
                 self.notes_inpbox.toPlainText() == "",
             ]):
                 self.missing_fields_prompt = popup_qlabel(
                     "PassMan - Empty Edit",
-                    "Entry cannot be empty"
+                    "Entry cannot be empty."
                 )
                 self.missing_fields_prompt.show()
             # Title cannot be empty
             elif self.title_inpbox.text() == "":
                 self.missing_id = popup_qlabel(
                     "PassMan - Missing Title",
-                    "Entries must have a title"
+                    "Entries must have a title."
                 )
                 self.missing_id.show()
             # Password >= 8 characters
@@ -215,9 +208,8 @@ class edit_entry_ui(QMainWindow):
                         self.title_inpbox.text(),
                         self.usr_inpbox.text(),
                         self.passval_inpbox.text(), # Hidden from view
-                        self.url_inpbox.text(),
-                        datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                         self.notes_inpbox.toPlainText(),
+                        datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                     ]
                     self.db_view.update_record(entry_contents, selected_row)
                     self.close()
@@ -233,7 +225,7 @@ class edit_entry_ui(QMainWindow):
                     if match_exists:
                         self.dupentry_prompt = popup_qlabel(
                             "PassMan - Duplicate Entry Found",
-                            "Use a different title name"
+                            "Use a different title name."
                         )
                         self.dupentry_prompt.show()
                     else:
@@ -241,9 +233,8 @@ class edit_entry_ui(QMainWindow):
                             self.title_inpbox.text(),
                             self.usr_inpbox.text(),
                             self.passval_inpbox.text(), # Hidden from view
-                            self.url_inpbox.text(),
-                            datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                             self.notes_inpbox.toPlainText(),
+                            datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                         ]
                         self.db_view.update_record(entry_contents, selected_row)
                         self.close()
@@ -331,12 +322,10 @@ class main_editor_ui(QMainWindow):
 
     title_asc : QAction
     usr_asc : QAction
-    url_asc : QAction
     lastused_asc : QAction
 
     title_dsc : QAction
     usr_dsc : QAction
-    url_dsc : QAction
     lastused_dsc : QAction
 
     dbs_passman = bundled_ui_path("dbs_passman")
@@ -380,12 +369,10 @@ class main_editor_ui(QMainWindow):
         # Sorts entries through menu bar
         self.title_asc.triggered.connect(self.sort_flagging)
         self.usr_asc.triggered.connect(self.sort_flagging)
-        self.url_asc.triggered.connect(self.sort_flagging)
         self.lastused_asc.triggered.connect(self.sort_flagging)
 
         self.title_dsc.triggered.connect(self.sort_flagging)
         self.usr_dsc.triggered.connect(self.sort_flagging)
-        self.url_dsc.triggered.connect(self.sort_flagging)
         self.lastused_dsc.triggered.connect(self.sort_flagging)
 
 
@@ -455,18 +442,16 @@ class main_editor_ui(QMainWindow):
 
                         username_val = self.embedded_dbviewer.db_table.item(row, 1).text()
                         pass_val = self.embedded_dbviewer.db_table.item(row, 2).text()
-                        url_val = self.embedded_dbviewer.db_table.item(row, 3).text()
+                        notes_val = self.embedded_dbviewer.db_table.item(row, 3).text()
                         lastused_val = self.embedded_dbviewer.db_table.item(row, 4).text()
-                        notes_val = self.embedded_dbviewer.db_table.item(row, 5).text()
 
                         current_state.update(
                             {
                                 f"{title_id}": {
                                     "username": f"{username_val}",
                                     "passval": f"{pass_val}",
-                                    "url": f"{url_val}",
+                                    "notes": f"{notes_val}",
                                     "last_used": f"{lastused_val}",
-                                    "notes": f"{notes_val}"
                                 }
                             }
                         )
@@ -499,8 +484,6 @@ class main_editor_ui(QMainWindow):
             self.title_dsc: (0, False),
             self.usr_asc: (1, True),
             self.usr_dsc: (1, False),
-            self.url_asc: (3, True),
-            self.url_dsc: (3, False),
             self.lastused_asc: (4, True),
             self.lastused_dsc: (4, False),
         }

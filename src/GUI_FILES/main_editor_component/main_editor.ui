@@ -91,14 +91,6 @@
    </layout>
   </widget>
   <widget class="QMenuBar" name="menuBar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>800</width>
-     <height>20</height>
-    </rect>
-   </property>
    <property name="styleSheet">
     <string notr="true">background-color: #dfdfdf;
 color: black;
@@ -136,7 +128,6 @@ selection-color: white
       </property>
       <addaction name="title_asc"/>
       <addaction name="usr_asc"/>
-      <addaction name="url_asc"/>
       <addaction name="lastused_asc"/>
      </widget>
      <widget class="QMenu" name="menuDescending">
@@ -145,7 +136,6 @@ selection-color: white
       </property>
       <addaction name="title_dsc"/>
       <addaction name="usr_dsc"/>
-      <addaction name="url_dsc"/>
       <addaction name="lastused_dsc"/>
      </widget>
      <addaction name="menuAscending"/>

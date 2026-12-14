@@ -100,21 +100,19 @@ class embed_createdb(QMainWindow):
                             # Generates unencrypted JSON with placeholder data
                             # Pass unencrypted JSON to encrypt_json()
                             current_state = {
-                                "Example title": {
-                                    "username": "Example_username",
-                                    "passval": "Example_password",
-                                    "url": "Example_URL",
+                                "Example Entry": {
+                                    "username": "JohnDoe",
+                                    "passval": "very_safe_password",
+                                    "notes": "Welcome! This is an entry automatically created by PassMan to populate the database.",
                                     "last_used": f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
-                                    "notes": "Example notes"
                                 }
                             }
                             self.db_view.db_table.setRowCount(1)
                             self.db_view.db_table.setItem(0, 0, QTableWidgetItem(str(next(iter(current_state)))))
-                            self.db_view.db_table.setItem(0, 1, QTableWidgetItem(str(current_state["Example title"]["username"])))
-                            self.db_view.db_table.setItem(0, 2, QTableWidgetItem(str(current_state["Example title"]["passval"])))
-                            self.db_view.db_table.setItem(0, 3, QTableWidgetItem(str(current_state["Example title"]["url"])))
-                            self.db_view.db_table.setItem(0, 4, QTableWidgetItem(str(current_state["Example title"]["last_used"])))
-                            self.db_view.db_table.setItem(0, 5, QTableWidgetItem(str(current_state["Example title"]["notes"])))
+                            self.db_view.db_table.setItem(0, 1, QTableWidgetItem(str(current_state["Example Entry"]["username"])))
+                            self.db_view.db_table.setItem(0, 2, QTableWidgetItem(str(current_state["Example Entry"]["passval"])))
+                            self.db_view.db_table.setItem(0, 3, QTableWidgetItem(str(current_state["Example Entry"]["notes"])))
+                            self.db_view.db_table.setItem(0, 4, QTableWidgetItem(str(current_state["Example Entry"]["last_used"])))
 
                             self.new_editor.setWindowTitle(f"PassMan / Main Editor / {new_db_name}")
                             self.new_editor.showMaximized()
@@ -135,6 +133,8 @@ class embed_createdb(QMainWindow):
 
         if self.confirmBox.standardButton(button) == QDialogButtonBox.StandardButton.Cancel:
             self.close()
+
+
 
 # Execution block
 def run():

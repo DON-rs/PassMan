@@ -74,20 +74,20 @@ class open_db_ui(QMainWindow):
             opendb_dir = dialog.selectedFiles()[0]
             print(f"DBExternalAbsPath: {opendb_dir}")
 
-        db_filename = Path(opendb_dir).stem
-        # Exits if no file selected
-        if not db_filename:
-            return
+            db_filename = Path(opendb_dir).stem
+            # Exits if no file selected
+            if not db_filename:
+                return
 
-        # Restrict search to dedicated directory
-        if Path(opendb_dir).parent != Path(f"{self.dbs_passman}").absolute():
-            self.path_range_err = popup_qlabel(
-                "PassMan - Selection Out Of Range",
-                "Only search within dbs_passman folder",
-            )
-            self.path_range_err.show()
-        else:
-            self.dbname_box.setText(db_filename)
+            # Restrict search to dedicated directory
+            if Path(opendb_dir).parent != Path(f"{self.dbs_passman}").absolute():
+                self.path_range_err = popup_qlabel(
+                    "PassMan - Selection Out Of Range",
+                    "Only search within dbs_passman folder",
+                )
+                self.path_range_err.show()
+            else:
+                self.dbname_box.setText(db_filename)
 
 
     # Open vault and decrypt to JSON object
@@ -142,9 +142,8 @@ class open_db_ui(QMainWindow):
                                 self.db_view.db_table.setItem(row, 0, QTableWidgetItem(str(title_arr[row])))
                                 self.db_view.db_table.setItem(row, 1, QTableWidgetItem(str(pdb_json[title_arr[row]]["username"])))
                                 self.db_view.db_table.setItem(row, 2, QTableWidgetItem(str(pdb_json[title_arr[row]]["passval"])))
-                                self.db_view.db_table.setItem(row, 3, QTableWidgetItem(str(pdb_json[title_arr[row]]["url"])))
+                                self.db_view.db_table.setItem(row, 3, QTableWidgetItem(str(pdb_json[title_arr[row]]["notes"])))
                                 self.db_view.db_table.setItem(row, 4, QTableWidgetItem(str(pdb_json[title_arr[row]]["last_used"])))
-                                self.db_view.db_table.setItem(row, 5, QTableWidgetItem(str(pdb_json[title_arr[row]]["notes"])))
 
                             # Clean data after loading
                             pdb_json.clear()
